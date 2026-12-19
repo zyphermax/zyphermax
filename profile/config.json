@@ -4,9 +4,9 @@
   "role": "Windows app developer. I build ZypherCast.",
   "location": "",
   "photoCrop": {
-    "left": 200,
-    "top": 0,
-    "size": 1000
+    "left": 120,
+    "top": 60,
+    "size": 820
   },
   "about": [
     {
@@ -114,5 +114,6 @@
   ],
   "photoGrid": 72,
   "photoTone": "equalize",
-  "photoBackground": "keep"
+  "photoBackground": "edges",
+  "photoTolerance": 60
 }

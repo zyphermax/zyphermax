@@ -251,9 +251,20 @@ async function faceGrid() {
   }
   // Background: plain, low-colour areas reached from the edges.
   const bg = new Uint8Array(M * M), q = [];
-  const keep = cfg.photoBackground === 'keep'; // keep the whole picture, like the GitHub avatar
-  const isBg = (i) => !keep && sat[i] < 0.16 && L[i] > 95;
-  for (let k = 0; k < M; k++) for (const i of [k, (M - 1) * M + k, k * M, k * M + M - 1]) if (!bg[i] && isBg(i)) { bg[i] = 1; q.push(i); }
+  const mode = cfg.photoBackground ?? 'plain';
+  // 'keep': whole picture. 'plain': a plain, grey background. 'edges': whatever colours the top and
+  // side edges have (sky, clouds, a wall), wherever they reach from those edges.
+  const edges = [];
+  for (let k = 0; k < M; k += 2) edges.push(k, k * M, k * M + M - 1);
+  const pal = edges.map((i) => [px[i * 3], px[i * 3 + 1], px[i * 3 + 2]]);
+  const nearEdge = (i) => {
+    const r = px[i * 3], g = px[i * 3 + 1], b = px[i * 3 + 2];
+    for (const c of pal) if (Math.abs(c[0] - r) + Math.abs(c[1] - g) + Math.abs(c[2] - b) < (cfg.photoTolerance ?? 40)) return true;
+    return false;
+  };
+  const isBg = mode === 'keep' ? () => false : mode === 'edges' ? nearEdge : (i) => sat[i] < 0.16 && L[i] > 95;
+  const seeds = mode === 'edges' ? edges : [...Array(M).keys()].flatMap((k) => [k, (M - 1) * M + k, k * M, k * M + M - 1]);
+  for (const i of seeds) if (!bg[i] && isBg(i)) { bg[i] = 1; q.push(i); }
   while (q.length) {
     const i = q.pop(), x = i % M, y = (i / M) | 0;
     for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
