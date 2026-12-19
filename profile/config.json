@@ -4,9 +4,9 @@
   "role": "Windows app developer. I build ZypherCast.",
   "location": "",
   "photoCrop": {
-    "left": 330,
+    "left": 200,
     "top": 0,
-    "size": 760
+    "size": 1000
   },
   "about": [
     {
@@ -111,5 +111,8 @@
       "icon": "github",
       "url": "https://github.com/zyphermax"
     }
-  ]
+  ],
+  "photoGrid": 72,
+  "photoTone": "equalize",
+  "photoBackground": "keep"
 }

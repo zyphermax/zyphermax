@@ -235,7 +235,7 @@ const fmtDate = (s) => {
 
 // ---------- face ----------
 async function faceGrid() {
-  const N = 40, M = N * 4;
+  const N = cfg.photoGrid ?? 40, M = N * 4;
   const c = cfg.photoCrop ?? {};
   let img = sharp(path.join(HERE, 'avatar.jpg'));
   const meta = await img.metadata();
@@ -275,8 +275,15 @@ async function faceGrid() {
   }
   vals.sort((a, b) => a - b);
   const lo = vals[Math.floor(vals.length * 0.03)], hi = vals[Math.floor(vals.length * 0.97)];
+  // where a brightness sits among all the picture's cells (equalised: every shade gets used)
+  const rank = (v) => {
+    let a = 0, b = vals.length;
+    while (a < b) { const m = (a + b) >> 1; if (vals[m] < v) a = m + 1; else b = m; }
+    return a / vals.length;
+  };
+  const eq = cfg.photoTone === 'equalize';
   // darkness level 1..6 (6 = darkest)
-  return cells.map((v) => (v == null ? 0 : 1 + Math.round(5 * (1 - clamp((v - lo) / (hi - lo || 1), 0, 1)))));
+  return cells.map((v) => (v == null ? 0 : 1 + Math.round(5 * (1 - (eq ? rank(v) : clamp((v - lo) / (hi - lo || 1), 0, 1))))));
 }
 
 // 5x7 pixel font
@@ -301,11 +308,11 @@ async function header(mode, face) {
   const c = new Card(1280, 420, mode, 13);
   const { th } = c;
   const ramp = ramp7(th);
-  const N = 40, P = 9, S = 8, X0 = 40, Y0 = 30;
+  const N = Math.round(Math.sqrt(face.length)), P = 360 / N, S = P - Math.max(0.8, P / 9), X0 = 40, Y0 = 30;
   face.forEach((lv, i) => {
     const x = i % N, y = (i / N) | 0;
     const shade = lv === 0 ? 0 : mode === 'light' ? lv : 7 - lv;
-    c.add(sq(X0 + x * P, Y0 + y * P, S, ramp[shade], ((x + y) / (2 * N)) * 0.2 + ((x * 7 + y * 13) % 5) * 0.004, c, { rx: 1.6 }));
+    c.add(sq(X0 + x * P, Y0 + y * P, S, ramp[shade], ((x + y) / (2 * N)) * 0.2 + ((x * 7 + y * 13) % 5) * 0.004, c, { rx: r2(P * 0.18) }));
   });
 
   const name = String(cfg.name || cfg.username).toUpperCase().slice(0, 8);
