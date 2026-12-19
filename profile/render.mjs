@@ -251,7 +251,8 @@ async function faceGrid() {
   }
   // Background: plain, low-colour areas reached from the edges.
   const bg = new Uint8Array(M * M), q = [];
-  const isBg = (i) => sat[i] < 0.16 && L[i] > 95;
+  const keep = cfg.photoBackground === 'keep'; // keep the whole picture, like the GitHub avatar
+  const isBg = (i) => !keep && sat[i] < 0.16 && L[i] > 95;
   for (let k = 0; k < M; k++) for (const i of [k, (M - 1) * M + k, k * M, k * M + M - 1]) if (!bg[i] && isBg(i)) { bg[i] = 1; q.push(i); }
   while (q.length) {
     const i = q.pop(), x = i % M, y = (i / M) | 0;
