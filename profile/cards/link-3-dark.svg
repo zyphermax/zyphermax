@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="84" viewBox="0 0 300 84" role="img">
+<style>@font-face{font-family:JBM;font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAPoABAAAAAAB/gAAAOOAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiQbHhxaBmA/U1RBVEwAZBEICoQcgzsLGgABNgIkAzAEIAWEJgcgDAcbZQZRFDEm+5lg0+lbYBFaDqM0AQ9jWctqxLim0Z8MLwR5CeJ7nbbvy/HYkoMMh0DOAXFN2ANSSd1NdLWme0HwdBNFIBMFXAT1hLcPm4Iw1ao8fN7e33YjHEEXYDAKaNhd4IkEYAF19/sfIB/2xOX4f4uuaZ2HGUdz2po21rKAIo8mSE9/7/kDpVHgCQYADWMXtESVCHAAACHshCRxYDrQhWhge931M+RYAKYJ0EDlWEt8ni+ZBFSAHN2vuAJME8GAYVlTVA9yk4ctAWAjrBQRurCUvuqaKepRfQGab8vJPCoABTvTUvzFpg2AwyKI+r/rCbRfhhHY+/451FCvQIQ0IWwU8JEAMRL3GIsYMO6SPeaO8JGiESo8AECAAkhX10BNQH0AFNCAjyQBPlI6AB5qkiDCyTWdzSVSAdXea/5yyQWH7HfAvoSpV0iauANwAAgA6GA7OK/GfXScoKg0EcdABEjIYfV3C9J1Vz+HIYamiyu6MjBcDIsrvZzPRJY9NzqfkmT0FsOii5689Envzsciyx7pzgew9OEw57MODlp8Co78gtF5O9h48mSAGu4zrovFlJGt9O2n99ZFBqNg9IzStY4FNcF5Q/fdLJ67ztJr/Sdv69omjnvPZsyrRaPzZvLf3n3ktKE7ho2Y1qOmvaX6Wqi2fO+iV/PHhVyrbm/xn5DRkO3MbsjI6JPjzOlDir1uTG7B0EpnJbEZqbra0SnjjugRXzQ/P6lkwgLXuvk9vWvCCgfm5S0q9P0ktEy/VX1qWvi5s9PpeLVofZ9Vz9efsJ8O3rTqc58vtMbNHxcVUtPWXNtt6IQB4xYNzMpNT6vP6UvysrgLkZEX4vDLqDisgBXDS77rAtACKk3z0rQIoPIs3ksnzRriXvIvp2k/AF4/OrkXPP7qwe+X2My2GqD9IqwUAMErjqnZgHfVj8CYdUfpy6cDmMje/Bq4B27qALz69cItbM6xrpnqNAoYnDTS7MA1HxJGhPhnFJtrjCbPH2MRR2JcBNnTVjE6CgEHP8aKzTXGHQf9N/KgALpDPplwQmQem+qNzmaykDMdWYvIbELsBhLQyBryaF7pIjEbEri5sbmZ2cAo5xj3dj25pbO15YJuvPv0yxso8Cs6SpWbmzpJ7rkA6HtsUMu9CHLoVIRbuSAWFOFv1WUhJBBbmJgw2YjlQjGmQr6JdujkiOWeJNM6c5Q5QHReCnPVUhsAAA==) format('woff2')}
+text{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}
+.p,.f,.dr,.fl,.sw,.ln{animation-duration:12s;animation-iteration-count:infinite;animation-fill-mode:backwards;transform-box:fill-box;transform-origin:center}
+.p{animation-name:pop;animation-timing-function:cubic-bezier(.2,.9,.3,1.3)}
+.f{animation-name:fade;animation-timing-function:ease}
+.dr{animation-name:drop;animation-timing-function:cubic-bezier(.3,1.4,.5,1)}
+.fl{animation-name:flip;animation-timing-function:ease-out}
+.sw{animation-name:sweep;animation-timing-function:ease-in-out;transform-box:view-box}
+.ln{animation-name:draw;animation-timing-function:ease-out}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}5%{opacity:1;transform:scale(1)}86%{opacity:1;transform:scale(1)}92%,100%{opacity:0;transform:scale(.2)}}
+@keyframes fade{0%{opacity:0;}5%{opacity:1;}86%{opacity:1;}92%,100%{opacity:0;}}
+@keyframes drop{0%{opacity:0;transform:translateY(-70px)}5%{opacity:1;transform:translateY(0)}86%{opacity:1;transform:translateY(0)}92%,100%{opacity:0;transform:translateY(-70px)}}
+@keyframes flip{0%{opacity:0;transform:scaleX(0)}5%{opacity:1;transform:scaleX(1)}86%{opacity:1;transform:scaleX(1)}92%,100%{opacity:0;transform:scaleX(0)}}
+@keyframes sweep{0%,30%{opacity:0;transform:translateX(0)}33%{opacity:1}52%{opacity:1;transform:translateX(var(--dx))}55%,100%{opacity:0;transform:translateX(var(--dx))}}
+@keyframes draw{0%{stroke-dashoffset:var(--len);opacity:1}25%{stroke-dashoffset:0}86%{stroke-dashoffset:0;opacity:1}92%,100%{stroke-dashoffset:0;opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+
+<rect x=".5" y=".5" width="299" height="83" rx="16" fill="#0A0F1C" stroke="#1A2440"/>
+<g class="p" style="animation-delay:1.2s"><svg x="80" y="27" width="30" height="30" viewBox="0 0 24 24"><path d="M4 9h3v11H4zM5.5 4a1.6 1.6 0 110 3.2 1.6 1.6 0 010-3.2zM10 9h3v1.6c.6-1 1.8-1.8 3.4-1.8 2.6 0 3.6 1.7 3.6 4.6V20h-3v-5.8c0-1.5-.5-2.4-1.8-2.4s-2.2 1-2.2 2.5V20h-3z" fill="#EEF3FF" stroke="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><text x="124" y="50" font-size="20" font-weight="700" fill="#EEF3FF" text-anchor="start">LinkedIn</text></g>
+</svg>
