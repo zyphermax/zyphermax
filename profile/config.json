@@ -3,41 +3,113 @@
   "name": "ZYPHER",
   "role": "Windows app developer. I build ZypherCast.",
   "location": "",
-  "photoCrop": { "left": 285, "top": 5, "size": 400 },
+  "photoCrop": {
+    "left": 285,
+    "top": 5,
+    "size": 400
+  },
   "about": [
-    { "message": "Building ZypherCast: iPhone, iPad and Android mirroring for Windows", "date": "today" },
-    { "message": "Cutting AirPlay Wi-Fi delay with H.264 low-latency tricks", "date": "this week" },
-    { "message": "Shipped an ASCII-art animated background in ZypherCast", "date": "last month" },
-    { "message": "Started ZypherCast in Rust and Slint", "date": "2026" }
+    {
+      "message": "Building ZypherCast: iPhone, iPad and Android mirroring for Windows",
+      "date": "today"
+    },
+    {
+      "message": "Cutting AirPlay Wi-Fi delay with H.264 low-latency tricks",
+      "date": "this week"
+    },
+    {
+      "message": "Shipped an ASCII-art animated background in ZypherCast",
+      "date": "last month"
+    },
+    {
+      "message": "Started ZypherCast in Rust and Slint",
+      "date": "2026"
+    }
   ],
   "stack": [
-    { "name": "Rust", "icon": "rust" },
-    { "name": "Slint", "icon": "slint" },
-    { "name": "Python", "icon": "python" },
-    { "name": "JavaScript", "icon": "javascript" },
-    { "name": "Node.js", "icon": "nodedotjs" },
-    { "name": "HTML", "icon": "html5" },
-    { "name": "CSS", "icon": "css" },
-    { "name": "Git", "icon": "git" },
-    { "name": "GitHub", "icon": "github" },
-    { "name": "FFmpeg", "icon": "ffmpeg" },
-    { "name": "Android", "icon": "android" },
-    { "name": "iOS", "icon": "apple" },
-    { "name": "Windows", "icon": "" },
-    { "name": "PowerShell", "icon": "" },
-    { "name": "VS Code", "icon": "" },
-    { "name": "Claude", "icon": "claude" }
+    {
+      "name": "Rust",
+      "icon": "rust"
+    },
+    {
+      "name": "Slint",
+      "icon": "slint"
+    },
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript"
+    },
+    {
+      "name": "Node.js",
+      "icon": "nodedotjs"
+    },
+    {
+      "name": "HTML",
+      "icon": "html5"
+    },
+    {
+      "name": "CSS",
+      "icon": "css"
+    },
+    {
+      "name": "Git",
+      "icon": "git"
+    },
+    {
+      "name": "GitHub",
+      "icon": "github"
+    },
+    {
+      "name": "FFmpeg",
+      "icon": "ffmpeg"
+    },
+    {
+      "name": "Android",
+      "icon": "android"
+    },
+    {
+      "name": "iOS",
+      "icon": "apple"
+    },
+    {
+      "name": "Windows",
+      "icon": ""
+    },
+    {
+      "name": "PowerShell",
+      "icon": ""
+    },
+    {
+      "name": "VS Code",
+      "icon": ""
+    },
+    {
+      "name": "Claude",
+      "icon": "claude"
+    }
   ],
   "projects": [
-    { "name": "ZypherCast", "link": "https://github.com/zyphermax/ZypherCast", "description": "Mirror an iPhone, iPad or Android phone to Windows with low delay, over USB or Wi-Fi.", "language": "Rust", "tags": ["windows", "airplay", "mirroring"] },
-    { "name": "project-two", "link": "https://github.com/zyphermax", "description": "Sample project. Replace it in profile/config.json.", "language": "Python", "tags": ["sample"] },
-    { "name": "project-three", "link": "https://github.com/zyphermax", "description": "Sample project. Replace it in profile/config.json.", "language": "JavaScript", "tags": ["sample"] },
-    { "name": "project-four", "link": "https://github.com/zyphermax", "description": "Sample project. Replace it in profile/config.json.", "language": "HTML", "tags": ["sample"] }
+    {
+      "name": "ZypherCast",
+      "link": "https://github.com/zyphermax/ZypherCast",
+      "description": "Mirror an iPhone, iPad or Android phone to Windows with low delay, over USB or Wi-Fi.",
+      "language": "Rust",
+      "tags": [
+        "windows",
+        "airplay",
+        "mirroring"
+      ]
+    }
   ],
   "links": [
-    { "label": "GitHub", "icon": "github", "url": "https://github.com/zyphermax" },
-    { "label": "Instagram", "icon": "instagram", "url": "https://instagram.com/" },
-    { "label": "LinkedIn", "icon": "", "url": "https://linkedin.com/" },
-    { "label": "Email", "icon": "gmail", "url": "mailto:you@example.com" }
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/zyphermax"
+    }
   ]
 }
